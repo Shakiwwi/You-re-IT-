@@ -120,7 +120,7 @@ class Obstacle:
         pygame.draw.rect(WIN, self.color, self.rect)
 
 #obstacle list
-OBSTACLES = [Obstacle(345, 0, 212, 160), Obstacle(438, 220, 25, 450), Obstacle(360, 408, 240, 25), Obstacle(120, 40, 25, 220), Obstacle(40, 140, 220, 20), Obstacle(760, 30, 30, 300), Obstacle(650, 160, 180, 25), Obstacle(110, 650, 20, 180), Obstacle(40, 760, 220, 30), Obstacle(800, 600, 25, 250), Obstacle(720, 760, 180, 35), Obstacle(700, 480, 50, 50), Obstacle(250, 600, 90, 90), Obstacle(200, 300, 70, 70), Obstacle(550, 480, 35, 35), Obstacle(400, 820, 200, 20)]
+OBSTACLES = [Obstacle(345, 0, 212, 160), Obstacle(120, 40, 25, 220), Obstacle(40, 140, 220, 20), Obstacle(760, 30, 30, 300), Obstacle(650, 160, 180, 25), Obstacle(110, 650, 20, 180), Obstacle(40, 760, 220, 30), Obstacle(800, 600, 25, 250), Obstacle(720, 760, 180, 35), Obstacle(400, 820, 200, 20)]
              #clock box
 
 
