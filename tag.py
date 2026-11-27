@@ -42,6 +42,11 @@ RED_START = (600, 675)
 SECRET_ZONE_Y_RANGE = (650, 890)
 SECRET_ZONE_MAX_X = 940
 
+#portals
+PORTAL_A = pygame.Rect(50, 450, 50, 50)
+PORTAL_B = pygame.Rect(800, 450, 50, 50)
+PORTAL_COLOR = (170, 80, 255)
+PORTAL_COOLDOWN_MS = 1000
 
 
 
@@ -53,7 +58,8 @@ class Player:
         self.x = x
         self.y = y
         self.color = color
-        self.controls = controls  
+        self.controls = controls
+        self.portal_ready_at = 0  
 
     def get_rect(self):
         return pygame.Rect(self.x, self.y, PLAYER_SIZE, PLAYER_SIZE)
@@ -239,6 +245,27 @@ def check_tag(blue, red, it_player):
 
 
 
+def use_portals(player):
+
+    now = pygame.time.get_ticks()
+    if now < player.portal_ready_at:          #short cooldown so you don't bounce straight back
+        return
+
+    rect = player.get_rect()
+
+    if rect.colliderect(PORTAL_A):
+        exit_portal = PORTAL_B
+    elif rect.colliderect(PORTAL_B):
+        exit_portal = PORTAL_A
+    else:
+        return
+
+    player.x = exit_portal.centerx - PLAYER_SIZE // 2
+    player.y = exit_portal.centery - PLAYER_SIZE // 2
+    player.portal_ready_at = now + PORTAL_COOLDOWN_MS
+
+
+
 def get_it_speed(elapsed_seconds): 
     return min(PLAYER_SPEED + SPEED_INCREASE_PER_SECOND * elapsed_seconds, MAX_SPEED)
 
@@ -417,6 +444,8 @@ def main():
         blue.move(keys, it_speed if round_manager.it_player == 1 else PLAYER_SPEED)      #player movements
         red.move(keys, it_speed if round_manager.it_player == 2 else PLAYER_SPEED)       
 
+        use_portals(blue)     
+        use_portals(red)
 
         tag_check.tag()       #check for tag
 
@@ -426,6 +455,9 @@ def main():
         for obstacle in OBSTACLES:
             obstacle.draw()
 
+        pygame.draw.ellipse(WIN, PORTAL_COLOR, PORTAL_A, 4)       #draw portals
+        pygame.draw.ellipse(WIN, PORTAL_COLOR, PORTAL_B, 4)
+        
         draw_ui(elapsed_seconds, round_manager.round_number, scoreboard.scores)
 
         #draw players (yellow outline if IT)
