@@ -90,12 +90,8 @@ class Player:
                 elif new_y < 0:
                     player_rect.top = obstacle.rect.bottom
                                                                           
-        if SECRET_ZONE_Y_RANGE[0] <= player_rect.y <= SECRET_ZONE_Y_RANGE[1]:        #parameters for a secret zone/ escape route
-            player_rect.x = max(0, min(player_rect.x, SECRET_ZONE_MAX_X))
-        else:
-            player_rect.x = max(0, min(player_rect.x, WIDTH - PLAYER_SIZE))
-
-        player_rect.y = max(0, min(player_rect.y, HEIGHT - PLAYER_SIZE))
+        player_rect.x = player_rect.x % WIDTH     # wrap left/right
+        player_rect.y = player_rect.y % HEIGHT    # wrap top/bottom
 
         self.x = player_rect.x
         self.y = player_rect.y
